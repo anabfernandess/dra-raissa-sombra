@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dra. Raissa Sombra | Endocrinologista — Rio de Janeiro</title>
+  <meta name="description" content="Muito além da consulta: escuta, acolhimento e endocrinologia baseada em ciência. Menopausa, Gestação, Obesidade e Projeto Ciclos." />
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          },
+          colors: {
+            silk: '#FAF7F5',
+            alabaster: '#F3ECE6',
+            hairline: '#E6DCD4',
+            wine: '#682334',
+            wineDark: '#4F1826',
+            espresso: '#3B2B23',
+            taupe: '#75645B',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Respiração sutil da luz ambiente */
+    @keyframes softAura {
+      0%, 100% { transform: scale(1) translateY(0px); opacity: 0.35; }
+      50% { transform: scale(1.06) translateY(-8px); opacity: 0.55; }
+    }
+    .aura-float {
+      animation: softAura 8s ease-in-out infinite;
+    }
+
+    /* Degradê editorial na base da foto */
+    .portrait-fade {
+      mask-image: linear-gradient(to bottom, black 64%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 64%, transparent 100%);
+    }
+
+    .editorial-shadow {
+      box-shadow: 0 22px 50px -18px rgba(104, 35, 52, 0.12);
+    }
+
+    .wine-glow {
+      box-shadow: 0 14px 32px -10px rgba(104, 35, 52, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-silk text-espresso antialiased selection:bg-wine/15 selection:text-wine overflow-x-hidden pb-24 sm:pb-0">
+
+  <!-- TOP BAR EDITORIAL -->
+  <header class="sticky top-0 z-50 bg-silk/90 backdrop-blur-md border-b border-hairline/80">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-14 sm:h-16 flex items-center justify-between">
+      <a href="#" class="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.22em] text-espresso hover:text-wine transition-colors">
+        @RAISSA.SOMBRA
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-[11px] font-medium uppercase tracking-[0.2em] text-taupe">
+        <a href="#especialidades" class="hover:text-wine transition-colors">Especialidades</a>
+        <a href="#ciclos" class="hover:text-wine transition-colors">Ciclos</a>
+        <a href="#consulta" class="hover:text-wine transition-colors">A Consulta</a>
+        <a href="#agendar" class="hover:text-wine transition-colors">Agendar</a>
+      </nav>
+
+      <span class="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.22em] text-taupe">
+        ENDOCRINOLOGISTA
+      </span>
+    </div>
+  </header>
+
+  <!-- HERO MOBILE-FIRST COM A FOTO OFICIAL -->
+  <section class="relative overflow-hidden pt-4 sm:pt-12 pb-14 sm:pb-24 border-b border-hairline">
+    <div class="aura-float pointer-events-none absolute top-10 right-0 w-80 h-80 rounded-full bg-wine/10 blur-3xl" aria-hidden="true"></div>
+
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+
+        <!-- Retrato Oficial -->
+        <div class="lg:col-span-5 lg:order-2 hero-stagger">
+          <div class="relative max-w-[360px] sm:max-w-[400px] mx-auto">
+            <div class="relative aspect-[4/4.3] rounded-t-[2.2rem] overflow-hidden bg-alabaster">
+              <img 
+                src="raissa.png" 
+                onerror="this.src='https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=900&q=85'"
+                alt="Dra. Raissa Sombra — Endocrinologista no Rio de Janeiro" 
+                class="w-full h-full object-cover object-[center_18%] scale-[1.08] portrait-fade"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Nome em Destaque + Posicionamento -->
+        <div class="lg:col-span-7 lg:order-1 text-center lg:text-left -mt-10 sm:-mt-8 lg:mt-0 relative z-10 space-y-5 hero-stagger">
+          
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-alabaster/90 backdrop-blur-sm border border-hairline text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] text-taupe">
+            <span class="w-1.5 h-1.5 rounded-full bg-wine"></span>
+            <span>CRM-RJ 521105027 • RQE 52512</span>
+          </div>
+
+          <div class="space-y-2">
+            <h1 class="font-serif font-semibold text-[44px] sm:text-6xl lg:text-[68px] leading-[0.98] text-espresso tracking-tight">
+              Dra. <span class="italic font-semibold text-wine">Raissa Sombra</span>
+            </h1>
+            <p class="font-serif italic text-2xl sm:text-3xl text-wine/90 leading-snug pt-1">
+              “Quando foi a última vez que você parou para se escutar?”
+            </p>
+          </div>
+
+          <p class="text-sm sm:text-base text-taupe max-w-lg mx-auto lg:mx-0 leading-relaxed">
+            Muito além da consulta: escuta, acolhimento e endocrinologia baseada em ciência para cuidar dos seus hormônios, sono e metabolismo sem fórmulas prontas.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-2">
+            <a href="#agendar" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-wine hover:bg-wineDark text-silk font-medium text-xs sm:text-sm uppercase tracking-[0.14em] transition-all duration-300 wine-glow">
+              <span>Agendar Consulta</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#especialidades" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-alabaster/70 hover:bg-alabaster border border-hairline text-espresso font-medium text-xs sm:text-sm uppercase tracking-[0.14em] transition-colors">
+              <span>Áreas de Cuidado</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO DELICADO -->
+  <section class="py-12 sm:py-16 bg-alabaster/55 border-b border-hairline">
+    <div class="max-w-2xl mx-auto px-6 text-center space-y-3 reveal-fade">
+      <p class="font-serif italic text-2xl sm:text-4xl text-espresso leading-snug">
+        O seu corpo <span class="text-wine font-semibold">não está contra você.</span> Ele está tentando conversar.
+      </p>
+      <p class="text-xs sm:text-sm text-taupe leading-relaxed">
+        Insônia, cansaço persistente, alterações no ciclo ou dificuldade para emagrecer não são “apenas estresse ou idade”. Juntas, conectamos cada ponto com ciência e respeito à sua história.
+      </p>
+    </div>
+  </section>
+
+  <!-- ESPECIALIDADES (MENOPAUSA • GESTAÇÃO • OBESIDADE) -->
+  <section id="especialidades" class="py-16 sm:py-24 border-b border-hairline">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="text-center sm:text-left max-w-xl space-y-2 mb-10 reveal-fade">
+        <span class="text-[11px] font-medium uppercase tracking-[0.22em] text-wine">Áreas de Atuação</span>
+        <h2 class="font-serif font-semibold text-3xl sm:text-5xl text-espresso leading-tight">
+          Endocrinologia pensada para <span class="italic font-normal text-wine">cada fase</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Card 01 -->
+        <div class="reveal-fade group rounded-3xl bg-alabaster/65 hover:bg-alabaster border border-hairline p-7 flex flex-col justify-between transition-all duration-300 editorial-shadow">
+          <div class="space-y-3.5">
+            <span class="font-serif italic text-2xl text-wine">01.</span>
+            <h3 class="font-serif font-semibold text-2xl sm:text-3xl text-espresso">Menopausa e Climatério</h3>
+            <p class="text-sm text-taupe leading-relaxed">
+              Acolhimento e condução segura dos sintomas da transição hormonal — sono, ondas de calor, disposição, saúde óssea e terapia hormonal individualizada.
+            </p>
+          </div>
+          <button type="button" onclick="chooseAndScroll('Menopausa e Climatério')" class="mt-6 pt-4 border-t border-hairline/80 inline-flex items-center justify-between text-xs font-medium uppercase tracking-[0.15em] text-wine">
+            <span>Agendar avaliação</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+          </button>
+        </div>
+
+        <!-- Card 02 -->
+        <div class="reveal-fade group rounded-3xl bg-alabaster/65 hover:bg-alabaster border border-hairline p-7 flex flex-col justify-between transition-all duration-300 editorial-shadow">
+          <div class="space-y-3.5">
+            <span class="font-serif italic text-2xl text-wine">02.</span>
+            <h3 class="font-serif font-semibold text-2xl sm:text-3xl text-espresso">Gestação</h3>
+            <p class="text-sm text-taupe leading-relaxed">
+              Acompanhamento cuidadoso desde o planejamento até o pós-parto, monitorando tireoide, diabetes gestacional e equilíbrio metabólico para mãe e bebê.
+            </p>
+          </div>
+          <button type="button" onclick="chooseAndScroll('Endocrinologia na Gestação')" class="mt-6 pt-4 border-t border-hairline/80 inline-flex items-center justify-between text-xs font-medium uppercase tracking-[0.15em] text-wine">
+            <span>Agendar avaliação</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+          </button>
+        </div>
+
+        <!-- Card 03 -->
+        <div class="reveal-fade group rounded-3xl bg-alabaster/65 hover:bg-alabaster border border-hairline p-7 flex flex-col justify-between transition-all duration-300 editorial-shadow">
+          <div class="space-y-3.5">
+            <span class="font-serif italic text-2xl text-wine">03.</span>
+            <h3 class="font-serif font-semibold text-2xl sm:text-3xl text-espresso">Obesidade e Metabolismo</h3>
+            <p class="text-sm text-taupe leading-relaxed">
+              Tratamento ético e baseado em evidências, sem terrorismo nutricional — investigando resistência insulínica e construindo hábitos possíveis na vida real.
+            </p>
+          </div>
+          <button type="button" onclick="chooseAndScroll('Obesidade e Metabolismo')" class="mt-6 pt-4 border-t border-hairline/80 inline-flex items-center justify-between text-xs font-medium uppercase tracking-[0.15em] text-wine">
+            <span>Agendar avaliação</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETO CICLOS (Enxuto no Mobile, Completo em 2 Colunas no Desktop) -->
+  <section id="ciclos" class="py-14 sm:py-20 bg-alabaster/50 border-b border-hairline">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="reveal-fade rounded-[2rem] bg-silk border border-hairline p-6 sm:p-11 editorial-shadow grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        
+        <!-- Coluna Esquerda: Convite & CTA -->
+        <div class="lg:col-span-6 space-y-3.5">
+          <span class="inline-block text-[10px] font-medium uppercase tracking-[0.22em] px-3.5 py-1 rounded-full bg-alabaster text-wine border border-hairline">
+            Encontro de Mulheres • Rio de Janeiro
+          </span>
+          <h2 class="font-serif font-semibold text-3xl sm:text-5xl text-espresso leading-tight">
+            Projeto <span class="italic font-normal text-wine">Ciclos</span>
+          </h2>
+          <p class="text-sm sm:text-base text-taupe leading-relaxed">
+            Rodas de conversa, movimento e informação acessível sobre saúde hormonal feminina, menopausa e autocuidado em encontros presenciais no Rio.
+          </p>
+          <div class="pt-1 hidden lg:block">
+            <button type="button" onclick="chooseAndScroll('Informações sobre o Projeto Ciclos')" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-wine text-wine hover:bg-wine hover:text-silk text-xs font-medium uppercase tracking-[0.14em] transition-all duration-300">
+              <span>Próximas edições</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Cartão-Programa Adaptativo -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="rounded-2xl sm:rounded-3xl bg-alabaster/80 border border-hairline p-5 sm:p-7 space-y-3 sm:space-y-4">
+            <div class="flex items-center justify-between border-b border-hairline pb-2.5">
+              <span class="font-serif italic text-base sm:text-lg text-wine">O que vivemos juntas</span>
+              <span class="text-[10px] uppercase tracking-[0.18em] text-taupe">Edições Presenciais</span>
+            </div>
+
+            <div class="space-y-2.5 sm:space-y-3.5">
+              <div class="flex items-center sm:items-start gap-3">
+                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-silk border border-hairline flex items-center justify-center text-wine shrink-0">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                </div>
+                <div>
+                  <p class="text-xs sm:text-sm font-medium text-espresso">Prática de movimento e respiração</p>
+                  <p class="hidden sm:block text-xs text-taupe mt-0.5">Manhãs leves de yoga e conexão corporal em espaços acolhedores.</p>
+                </div>
+              </div>
+
+              <div class="flex items-center sm:items-start gap-3">
+                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-silk border border-hairline flex items-center justify-center text-wine shrink-0">
+                  <i data-lucide="message-circle-heart" class="w-3.5 h-3.5"></i>
+                </div>
+                <div>
+                  <p class="text-xs sm:text-sm font-medium text-espresso">Roda de conversa sem tabus</p>
+                  <p class="hidden sm:block text-xs text-taupe mt-0.5">Trocas reais sobre ciclo, sintomas da menopausa e saúde hormonal.</p>
+                </div>
+              </div>
+
+              <div class="flex items-center sm:items-start gap-3">
+                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-silk border border-hairline flex items-center justify-center text-wine shrink-0">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                </div>
+                <div>
+                  <p class="text-xs sm:text-sm font-medium text-espresso">Zona Sul • Rio de Janeiro</p>
+                  <p class="hidden sm:block text-xs text-taupe mt-0.5">Encontros aos sábados com vagas limitadas para troca próxima.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botão no Mobile fica no final do bloco -->
+          <div class="lg:hidden">
+            <button type="button" onclick="chooseAndScroll('Informações sobre o Projeto Ciclos')" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-wine text-wine hover:bg-wine hover:text-silk text-xs font-medium uppercase tracking-[0.14em] transition-all duration-300">
+              <span>Próximas edições</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA A CONSULTA -->
+  <section id="consulta" class="py-16 sm:py-24 border-b border-hairline">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8">
+      <div class="text-center space-y-2 mb-12 reveal-fade">
+        <span class="text-[11px] font-medium uppercase tracking-[0.22em] text-wine">O Atendimento</span>
+        <h2 class="font-serif font-semibold text-3xl sm:text-5xl text-espresso">
+          Muito além da consulta
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
+        <div class="reveal-fade text-center sm:text-left space-y-2 p-5 rounded-2xl bg-alabaster/40 border border-hairline/70">
+          <i data-lucide="ear" class="w-5 h-5 text-wine mx-auto sm:mx-0"></i>
+          <h3 class="font-serif font-semibold text-xl text-espresso">Escuta sem pressa</h3>
+          <p class="text-xs sm:text-sm text-taupe leading-relaxed">
+            Tempo real para ouvir seus sintomas, rotina e histórico antes de qualquer conduta.
+          </p>
+        </div>
+
+        <div class="reveal-fade text-center sm:text-left space-y-2 p-5 rounded-2xl bg-alabaster/40 border border-hairline/70">
+          <i data-lucide="microscope" class="w-5 h-5 text-wine mx-auto sm:mx-0"></i>
+          <h3 class="font-serif font-semibold text-xl text-espresso">Baseada em ciência</h3>
+          <p class="text-xs sm:text-sm text-taupe leading-relaxed">
+            Exames solicitados com critério e diagnósticos claros, sem excessos.
+          </p>
+        </div>
+
+        <div class="reveal-fade text-center sm:text-left space-y-2 p-5 rounded-2xl bg-alabaster/40 border border-hairline/70">
+          <i data-lucide="heart" class="w-5 h-5 text-wine mx-auto sm:mx-0"></i>
+          <h3 class="font-serif font-semibold text-xl text-espresso">Acompanhamento próximo</h3>
+          <p class="text-xs sm:text-sm text-taupe leading-relaxed">
+            Um plano construído junto com você, adaptado à sua realidade.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENDAMENTO RÁPIDO DIRETO NO WHATSAPP -->
+  <section id="agendar" class="py-16 sm:py-24">
+    <div class="max-w-xl mx-auto px-5">
+      <div class="text-center space-y-2 mb-8 reveal-fade">
+        <span class="text-[11px] font-medium uppercase tracking-[0.22em] text-wine">Agendamento</span>
+        <h2 class="font-serif font-semibold text-3xl sm:text-5xl text-espresso">
+          Agende sua consulta
+        </h2>
+        <p class="text-xs sm:text-sm text-taupe">
+          Selecione suas preferências para iniciar o atendimento no WhatsApp.
+        </p>
+      </div>
+
+      <form id="booking-form" class="reveal-fade bg-alabaster/75 p-6 sm:p-9 rounded-[2rem] border border-hairline space-y-5 editorial-shadow">
+        
+        <div>
+          <label class="block text-[11px] font-medium uppercase tracking-[0.16em] text-taupe mb-2">
+            01. Motivo da consulta
+          </label>
+          <select id="focus-select" class="w-full px-4 py-3.5 rounded-2xl bg-silk border border-hairline text-sm text-espresso focus:outline-none focus:border-wine">
+            <option>Menopausa e Climatério</option>
+            <option>Endocrinologia na Gestação</option>
+            <option>Obesidade e Metabolismo</option>
+            <option>Tireoide / Avaliação Hormonal Geral</option>
+            <option>Informações sobre o Projeto Ciclos</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-medium uppercase tracking-[0.16em] text-taupe mb-2">
+              02. Formato
+            </label>
+            <div class="grid grid-cols-1 gap-2">
+              <button type="button" onclick="setChoice('modality', this)" class="modality-btn py-2.5 px-3 rounded-xl bg-wine text-silk border border-wine text-xs font-medium transition-all">
+                Presencial (RJ)
+              </button>
+              <button type="button" onclick="setChoice('modality', this)" class="modality-btn py-2.5 px-3 rounded-xl bg-silk text-espresso border border-hairline hover:border-wine text-xs font-medium transition-all">
+                Online
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-medium uppercase tracking-[0.16em] text-taupe mb-2">
+              03. Turno
+            </label>
+            <div class="grid grid-cols-1 gap-2">
+              <button type="button" onclick="setChoice('shift', this)" class="shift-btn py-2.5 px-3 rounded-xl bg-wine text-silk border border-wine text-xs font-medium transition-all">
+                Manhã
+              </button>
+              <button type="button" onclick="setChoice('shift', this)" class="shift-btn py-2.5 px-3 rounded-xl bg-silk text-espresso border border-hairline hover:border-wine text-xs font-medium transition-all">
+                Tarde
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-medium uppercase tracking-[0.16em] text-taupe mb-2">
+            04. Seu Nome
+          </label>
+          <input id="patient-name" type="text" required placeholder="Como você gostaria de ser chamada?" class="w-full px-4 py-3.5 rounded-2xl bg-silk border border-hairline text-sm text-espresso placeholder-taupe/50 focus:outline-none focus:border-wine" />
+        </div>
+
+        <button type="submit" class="w-full py-4 rounded-full bg-wine hover:bg-wineDark text-silk font-medium text-xs sm:text-sm uppercase tracking-[0.15em] transition-all duration-300 wine-glow flex items-center justify-center gap-2.5">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Solicitar Horário no WhatsApp</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="border-t border-hairline py-10 bg-alabaster/40 text-xs text-taupe">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-serif font-semibold text-lg text-espresso">Dra. Raissa Sombra</p>
+        <p class="text-[11px] mt-0.5">Endocrinologista • CRM-RJ 521105027 • RQE 52512</p>
+      </div>
+      <a href="https://instagram.com/raissa.sombra" target="_blank" class="inline-flex items-center gap-1.5 text-wine hover:opacity-80 transition-opacity font-medium">
+        <i data-lucide="instagram" class="w-4 h-4"></i>
+        <span>@raissa.sombra</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- BARRA FIXA DELICADA NO CELULAR -->
+  <div id="mobile-bar" class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-silk/95 backdrop-blur-md border-t border-hairline px-5 py-3 flex items-center justify-between gap-3 transition-transform duration-300">
+    <div>
+      <p class="font-serif font-semibold text-base text-espresso leading-tight">Dra. Raissa Sombra</p>
+      <p class="text-[10px] uppercase tracking-wider text-taupe">Agendamento via WhatsApp</p>
+    </div>
+    <a href="#agendar" class="px-5 py-2.5 rounded-full bg-wine text-silk font-medium text-xs uppercase tracking-wider shrink-0">
+      Agendar
+    </a>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const CLINIC_WHATSAPP = '5521995837129';
+
+    // Animações leves com GSAP
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from('.hero-stagger', {
+      y: 18,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.15,
+      ease: 'power3.out'
+    });
+
+    gsap.utils.toArray('.reveal-fade').forEach((el) => {
+      gsap.from(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          once: true
+        },
+        y: 16,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power2.out'
+      });
+    });
+
+    // Esconder barra mobile quando chegar no formulário
+    const agendarEl = document.getElementById('agendar');
+    const mobileBar = document.getElementById('mobile-bar');
+    new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        mobileBar.classList.toggle('translate-y-full', entry.isIntersecting);
+      });
+    }, { threshold: 0.25 }).observe(agendarEl);
+
+    // Escolha de botões
+    let selectedModality = 'Presencial (RJ)';
+    let selectedShift = 'Manhã';
+
+    function setChoice(group, btn) {
+      const selector = group === 'modality' ? '.modality-btn' : '.shift-btn';
+      document.querySelectorAll(selector).forEach(el => {
+        el.classList.remove('bg-wine', 'text-silk', 'border-wine');
+        el.classList.add('bg-silk', 'text-espresso', 'border-hairline');
+      });
+      btn.classList.add('bg-wine', 'text-silk', 'border-wine');
+      btn.classList.remove('bg-silk', 'text-espresso', 'border-hairline');
+
+      if (group === 'modality') selectedModality = btn.textContent.trim();
+      if (group === 'shift') selectedShift = btn.textContent.trim();
+    }
+
+    function chooseAndScroll(optionText) {
+      const select = document.getElementById('focus-select');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].text === optionText) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Envio para WhatsApp
+    document.getElementById('booking-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const focus = document.getElementById('focus-select').value;
+      const name = document.getElementById('patient-name').value.trim();
+
+      const message = `Olá! Meu nome é *${name}* e gostaria de verificar horários com a *Dra. Raissa Sombra*.\n\n• *Interesse:* ${focus}\n• *Formato:* ${selectedModality}\n• *Turno:* ${selectedShift}`;
+
+      window.open(`https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent(message)}`, '_blank');
+    });
+  </script>
+</body>
+</html>
